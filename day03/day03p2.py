@@ -1,15 +1,12 @@
-# detecting diagonal squares
-
+## open the file, map to a grid
 with open("./day03.txt") as file:
     grid = [list(line) for line in file.read().splitlines()]
 
-rows = len(grid)
-cols = len(grid[0])
-
+# collect all tree coords
 def mapAllTrees():
     hashes = set()
-    for row in range(rows):
-        for col in range(cols):
+    for row in range(len(grid)):
+        for col in range(len(grid[0])):
             print(grid[row][col], end="")
             if grid[row][col] == "#":
                 hashes.add((row, col))
@@ -17,8 +14,8 @@ def mapAllTrees():
     return hashes
 
 trees = mapAllTrees()
-
 squares = set()
+
 def performTreeSquareAnalysis(tree, otherTree):
     rowDiff = otherTree[0] - tree[0]
     colDiff = otherTree[1] - tree[1]
@@ -36,7 +33,7 @@ def performTreeSquareAnalysis(tree, otherTree):
             #frozenset ignores order, so the same four corners always make the same value
             frozenset((tree, otherTree, expectedPoint3, expectedPoint4))
             )
-    
+
 for tree in trees:
     for otherTree in trees:
         if tree == otherTree:
